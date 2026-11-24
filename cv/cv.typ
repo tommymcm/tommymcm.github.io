@@ -325,6 +325,24 @@ My interests lie in _compilers_, specifically how we can leverage modern program
 
 #entry[
   #row[
+    *Reviewer*, ACM Transactions on Computer Systems (TOCS).
+  ][2026]
+]
+
+#entry[
+  #row[
+    *Reviewer*, ACM Computing Surveys (CSUR).
+  ][2026]
+]
+
+#entry[
+  #row[
+    *Reviewer*, ACM Transactions on Architecture and Code Optimization (TACO).
+  ][2026]
+]
+
+#entry[
+  #row[
     *Artifact Evaluation Committee*, International Symposium on Code Generation and Optimization (CGO).
   ][2027]
 ]
