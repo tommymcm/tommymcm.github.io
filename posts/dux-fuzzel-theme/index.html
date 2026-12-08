@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inheriting dux Theme in fuzzel - Tommy McMichen</title>
+
+  <!-- LaTeX.css -->
+  <link rel="stylesheet" href="/assets/css/pico.css/style.css">
+  
+  <!-- prism -->
+  <link rel="stylesheet" href="/assets/css/prismjs/prism.css">
+  <link href="/assets/css/prism-latex.css" rel="stylesheet" />
+
+  <!-- MathJax -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+
+  <!-- Simple theme (darioamodei.com-inspired); inlines former custom.css -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- RSS Feed -->
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/feed.xml">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  
+</head>
+<body>
+
+  
+
+<header class="site-header">
+  <nav>
+    <ul>
+      <li>
+        <a href="/" class="desktop-only">
+          <span>
+          <strong>Tommy M<sup>c</sup>Michen</strong>
+          </span>
+        </a>
+        <a href="/" class="mobile-only no-hover" style="font-size: 24px">
+          ⛺
+        </a>
+      </li>
+    </ul>
+    <ul>
+      
+        <li>
+          <a href="/research/">
+            Research
+          </a>
+        </li>
+      
+        <li>
+          <a href="/cv/">
+            C/V
+          </a>
+        </li>
+      
+        <li>
+          <a href="/posts/">
+            Blog
+          </a>
+        </li>
+      
+        <li>
+          <a href="/projects/">
+            Projects
+          </a>
+        </li>
+      
+        <li>
+          <a href="/misc/">
+            Misc
+          </a>
+        </li>
+      
+    </ul>
+
+    </nav>
+  </center>
+</header>
+
+
+  <main>
+    <article>
+
+  <center>
+    <h1>
+      Inheriting dux Theme in fuzzel
+    </h1>
+  </center>
+  
+  
+<p class="post-date" style="text-align: center; color: var(--pico-muted-color);">
+  <time datetime="2026-12-08">
+    December 8, 2026
+  </time>
+</p>
+
+<p>I recently swapped over to <a href="https://github.com/niri-wm/niri">niri</a> using the <a href="https://duxlabs.dev/">dux</a> desktop. I have really enjoyed the swap from GNOME, and have been surprised by how good the default configuration is. However, if you can allow customization, then I must customize.</p>
+<p>I have been able to build up a good suite of custom shortcuts for my personal workflow, and found myself using <a href="https://codeberg.org/dnkl/fuzzel">fuzzel</a> a <em>lot</em>. However – unlike dux – fuzzel is kind of ugly out of the box. I wanted to improve the overall look and feel, and have it match my dux theme. In this post, I detail my basic setup for having fuzzel inherit my dux theme.</p>
+<h2><code>matugen</code> Configuration</h2>
+<p>First setup a mutagen template, which will read your <code>dux</code> configuration.</p>
+<pre class="language-ini"><code class="language-ini"><span class="token comment"># ~/.config/matugen/templates/fuzzel-colors.ini</span>
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">colors</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">background</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.surface.default.hex_stripped}}f2</span>
+<span class="token key attr-name">text</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.on_surface.default.hex_stripped}}ff</span>
+<span class="token key attr-name">prompt</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.primary.default.hex_stripped}}ff</span>
+<span class="token key attr-name">placeholder</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.on_surface_variant.default.hex_stripped}}ff</span>
+<span class="token key attr-name">input</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.on_surface.default.hex_stripped}}ff</span>
+<span class="token key attr-name">match</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.primary.default.hex_stripped}}ff</span>
+<span class="token key attr-name">selection</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.secondary_container.default.hex_stripped}}ff</span>
+<span class="token key attr-name">selection-text</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.on_secondary_container.default.hex_stripped}}ff</span>
+<span class="token key attr-name">selection-match</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.primary.default.hex_stripped}}ff</span>
+<span class="token key attr-name">counter</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.on_surface_variant.default.hex_stripped}}ff</span>
+<span class="token key attr-name">border</span> <span class="token punctuation">=</span> <span class="token value attr-value">{{colors.outline_variant.default.hex_stripped}}ff</span></code></pre>
+<p>Then, generate the <code>fuzzel</code> color theme from the <code>dux</code> configuration.</p>
+<pre class="language-ini"><code class="language-ini"><span class="token comment"># ~/.config/matugen/config.toml</span>
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">config</span><span class="token punctuation">]</span></span>
+
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">templates.fuzzel</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">input_path</span> <span class="token punctuation">=</span> <span class="token value attr-value">'<span class="token inner-value">~/.config/matugen/templates/fuzzel-colors.ini</span>'</span>
+<span class="token key attr-name">output_path</span> <span class="token punctuation">=</span> <span class="token value attr-value">'<span class="token inner-value">~/.config/fuzzel/colors.ini</span>'</span></code></pre>
+<h2><code>fuzzel</code> Configuration</h2>
+<p>Now we just need to include that generated theme in our <code>fuzzel</code> configuration.</p>
+<pre class="language-ini"><code class="language-ini"><span class="token comment"># ~/.config/fuzzel/fuzzel.ini</span>
+
+<span class="token comment"># Generated by mutagen</span>
+<span class="token key attr-name">include</span> <span class="token punctuation">=</span> <span class="token value attr-value">~/.config/fuzzel/colors.ini</span>
+
+<span class="token comment"># Set other defaults that you want below, these are mine!</span>
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">main</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">font</span> <span class="token punctuation">=</span> <span class="token value attr-value">Atkinson Hyperlegible Next:size=18</span>
+<span class="token key attr-name">dpi-aware</span> <span class="token punctuation">=</span> <span class="token value attr-value">yes</span>
+<span class="token key attr-name">icon-theme</span> <span class="token punctuation">=</span> <span class="token value attr-value">Papirus-Dark</span>
+<span class="token key attr-name">prompt</span> <span class="token punctuation">=</span> <span class="token value attr-value">"<span class="token inner-value">  </span>"</span>
+<span class="token key attr-name">lines</span> <span class="token punctuation">=</span> <span class="token value attr-value">8</span>
+<span class="token key attr-name">width</span> <span class="token punctuation">=</span> <span class="token value attr-value">38</span>
+<span class="token key attr-name">horizontal-pad</span> <span class="token punctuation">=</span> <span class="token value attr-value">20</span>
+<span class="token key attr-name">vertical-pad</span> <span class="token punctuation">=</span> <span class="token value attr-value">16</span>
+<span class="token key attr-name">inner-pad</span> <span class="token punctuation">=</span> <span class="token value attr-value">6</span>
+<span class="token key attr-name">layer</span> <span class="token punctuation">=</span> <span class="token value attr-value">overlay</span>
+
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">border</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">width</span> <span class="token punctuation">=</span> <span class="token value attr-value">1</span>
+<span class="token key attr-name">radius</span> <span class="token punctuation">=</span> <span class="token value attr-value">16</span>
+<span class="token key attr-name">selection-radius</span> <span class="token punctuation">=</span> <span class="token value attr-value">12</span></code></pre>
+
+
+  
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+  <hr>
+  <nav class="site-footer-links">
+    <a class="no-hover" href="https://github.com/tommymcm" target="_blank">
+      GitHub
+    </a>
+    <a class="no-hover" href="https://www.linkedin.com/in/tommy-mcmichen-57048a128" target="_blank">
+      LinkedIn
+    </a>
+    <a class="no-hover" rel="me" href="https://discuss.systems/@tommy" target="_blank">
+      Mastodon
+    </a>
+  </nav>
+</footer>
+
+
+</body>
+</html>

@@ -107,26 +107,26 @@
 </p>
 
 <p>I recently moved my website from hand-written HTML over to <a href="https://www.11ty.dev/">Eleventy</a>.
-It's been really nice to work with, the transition process is smooth, and their template system is intuitive.
-I'm now able to generate all of my web content from a single source of JSON files! <span class="sidenote-wrapper"><sup>1</sup><span class="sidenote"><sup>1</sup> You can find the source code <a href="https://www.github.com/tommymcm/materials">here</a></span></span></p>
+It’s been really nice to work with, the transition process is smooth, and their template system is intuitive.
+I’m now able to generate all of my web content from a single source of JSON files! <span class="sidenote-wrapper"><sup>1</sup><span class="sidenote"><sup>1</sup> You can find the source code <a href="https://www.github.com/tommymcm/materials">here</a></span></span></p>
 <p>After finishing up my port, I was interested in automate the process of publishing changes, which is what this post is about.
 I originally did this work with two repos because I wanted to have the materials (unpublished papers, course materials, etc.) not be public.
 Since then, I moved over to a public repo to avoid hitting any GitHub Action limits<span class="sidenote-wrapper"><sup>2</sup><span class="sidenote"><sup>2</sup> I am a penny pincher.</span></span>
 and use a private fork to hold uinpublished items.</p>
-<p>Here's the step-by-step process that I took:</p>
+<p>Here’s the step-by-step process that I took:</p>
 <h3>1. Create a Personal Access Token (PAT)</h3>
 <p>First, you need to create a token that allows the private repo to push to your GitHub Pages repo:</p>
 <ul>
 <li>Go to GitHub Settings → Developer settings → Personal access tokens → Tokens (classic)</li>
-<li>Click &quot;Generate new token (classic)&quot;</li>
-<li>Give it a name like &quot;Eleventy Deploy&quot;</li>
+<li>Click “Generate new token (classic)”</li>
+<li>Give it a name like “Eleventy Deploy”</li>
 <li>Select the repo scope (this gives full control of private repositories)</li>
-<li>Generate and copy the token (you won't see it again!)</li>
+<li>Generate and copy the token (you won’t see it again!)</li>
 </ul>
 <h3>2. Add the Token to Your Private Repo</h3>
 <ul>
-<li>Go to your private repo's Settings → Secrets and variables → Actions</li>
-<li>Click &quot;New repository secret&quot;</li>
+<li>Go to your private repo’s Settings → Secrets and variables → Actions</li>
+<li>Click “New repository secret”</li>
 <li>Name it PAGES_DEPLOY_TOKEN</li>
 <li>Paste your personal access token</li>
 <li>Save it</li>
@@ -174,7 +174,7 @@ and use a private fork to hold uinpublished items.</p>
           <span class="token key atrule">cname</span><span class="token punctuation">:</span> yourdomain.com  <span class="token comment"># TODO: custom domain (optional)</span></code></pre>
 <h3>4. Configure Your GitHub Pages Repo</h3>
 <p>Make sure your GitHub Pages repository is set to publish from the branch you specified (usually <code>main</code> or <code>gh-pages</code>) in the repository settings.</p>
-<p>That's it! Now when you push to your repo, it will automatically build your Eleventy site and deploy it to your GitHub Pages repo.</p>
+<p>That’s it! Now when you push to your repo, it will automatically build your Eleventy site and deploy it to your GitHub Pages repo.</p>
 
 
   

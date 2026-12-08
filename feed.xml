@@ -10,6 +10,62 @@
     
     
       <item>
+        <title>Inheriting dux Theme in fuzzel</title>
+        <description>&lt;p&gt;I recently swapped over to &lt;a href=&quot;https://github.com/niri-wm/niri&quot;&gt;niri&lt;/a&gt; using the &lt;a href=&quot;https://duxlabs.dev/&quot;&gt;dux&lt;/a&gt; desktop. I have really enjoyed the swap from GNOME, and have been surprised by how good the default configuration is. However, if you can allow customization, then I must customize.&lt;/p&gt;
+&lt;p&gt;I have been able to build up a good suite of custom shortcuts for my personal workflow, and found myself using &lt;a href=&quot;https://codeberg.org/dnkl/fuzzel&quot;&gt;fuzzel&lt;/a&gt; a &lt;em&gt;lot&lt;/em&gt;. However – unlike dux – fuzzel is kind of ugly out of the box. I wanted to improve the overall look and feel, and have it match my dux theme. In this post, I detail my basic setup for having fuzzel inherit my dux theme.&lt;/p&gt;
+&lt;h2&gt;&lt;code&gt;matugen&lt;/code&gt; Configuration&lt;/h2&gt;
+&lt;p&gt;First setup a mutagen template, which will read your &lt;code&gt;dux&lt;/code&gt; configuration.&lt;/p&gt;
+&lt;pre class=&quot;language-ini&quot;&gt;&lt;code class=&quot;language-ini&quot;&gt;&lt;span class=&quot;token comment&quot;&gt;# ~/.config/matugen/templates/fuzzel-colors.ini&lt;/span&gt;
+&lt;span class=&quot;token section&quot;&gt;&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;token section-name selector&quot;&gt;colors&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;background&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.surface.default.hex_stripped}}f2&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;text&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.on_surface.default.hex_stripped}}ff&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;prompt&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.primary.default.hex_stripped}}ff&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;placeholder&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.on_surface_variant.default.hex_stripped}}ff&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;input&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.on_surface.default.hex_stripped}}ff&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;match&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.primary.default.hex_stripped}}ff&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;selection&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.secondary_container.default.hex_stripped}}ff&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;selection-text&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.on_secondary_container.default.hex_stripped}}ff&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;selection-match&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.primary.default.hex_stripped}}ff&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;counter&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.on_surface_variant.default.hex_stripped}}ff&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;border&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;{{colors.outline_variant.default.hex_stripped}}ff&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then, generate the &lt;code&gt;fuzzel&lt;/code&gt; color theme from the &lt;code&gt;dux&lt;/code&gt; configuration.&lt;/p&gt;
+&lt;pre class=&quot;language-ini&quot;&gt;&lt;code class=&quot;language-ini&quot;&gt;&lt;span class=&quot;token comment&quot;&gt;# ~/.config/matugen/config.toml&lt;/span&gt;
+&lt;span class=&quot;token section&quot;&gt;&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;token section-name selector&quot;&gt;config&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+
+&lt;span class=&quot;token section&quot;&gt;&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;token section-name selector&quot;&gt;templates.fuzzel&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;input_path&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;&#39;&lt;span class=&quot;token inner-value&quot;&gt;~/.config/matugen/templates/fuzzel-colors.ini&lt;/span&gt;&#39;&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;output_path&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;&#39;&lt;span class=&quot;token inner-value&quot;&gt;~/.config/fuzzel/colors.ini&lt;/span&gt;&#39;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;h2&gt;&lt;code&gt;fuzzel&lt;/code&gt; Configuration&lt;/h2&gt;
+&lt;p&gt;Now we just need to include that generated theme in our &lt;code&gt;fuzzel&lt;/code&gt; configuration.&lt;/p&gt;
+&lt;pre class=&quot;language-ini&quot;&gt;&lt;code class=&quot;language-ini&quot;&gt;&lt;span class=&quot;token comment&quot;&gt;# ~/.config/fuzzel/fuzzel.ini&lt;/span&gt;
+
+&lt;span class=&quot;token comment&quot;&gt;# Generated by mutagen&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;include&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;~/.config/fuzzel/colors.ini&lt;/span&gt;
+
+&lt;span class=&quot;token comment&quot;&gt;# Set other defaults that you want below, these are mine!&lt;/span&gt;
+&lt;span class=&quot;token section&quot;&gt;&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;token section-name selector&quot;&gt;main&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;font&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;Atkinson Hyperlegible Next:size=18&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;dpi-aware&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;yes&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;icon-theme&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;Papirus-Dark&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;prompt&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;&quot;&lt;span class=&quot;token inner-value&quot;&gt;  &lt;/span&gt;&quot;&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;lines&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;8&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;width&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;38&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;horizontal-pad&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;20&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;vertical-pad&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;16&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;inner-pad&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;6&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;layer&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;overlay&lt;/span&gt;
+
+&lt;span class=&quot;token section&quot;&gt;&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;token section-name selector&quot;&gt;border&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;width&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;1&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;radius&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;16&lt;/span&gt;
+&lt;span class=&quot;token key attr-name&quot;&gt;selection-radius&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token value attr-value&quot;&gt;12&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+</description>
+        <link>https://mcmichen.cc/posts/dux-fuzzel-theme/</link>
+        <guid>https://mcmichen.cc/posts/dux-fuzzel-theme/</guid>
+        <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      </item>
+    
+      <item>
         <title>Automatic Data Enumeration for Fast Collections</title>
         <description>&lt;p&gt;This post is based on a &lt;a href=&quot;/files/papers/ADE_CGO_2026.pdf&quot;&gt;paper&lt;/a&gt; of the same name, published at CGO 2026.&lt;/p&gt;
 &lt;p&gt;Data collections are everywhere!
@@ -18,7 +74,7 @@ However, choosing how we &lt;em&gt;implement&lt;/em&gt; each collection in our p
 &lt;p&gt;While general-purpose data collections (the ones in the C++ STL, Abseil, etc.) provide drop-in replacements for quick performance tuning, the real value comes from &lt;em&gt;specialized&lt;/em&gt; implementations.
 Specialized implementations (bitsets, prefix trees, bloom filters) provide superior performance and memory usage compared to their general-purpose counterparts.
 However, they require additional constraints on the kind of data stored, and the methods used to access them.&lt;/p&gt;
-&lt;p&gt;For example, let&#39;s look at bitsets.
+&lt;p&gt;For example, let’s look at bitsets.
 In this domain, other implementations pale in comparison, as shown in the speedup table below.
 However, a bitset requires dense (or better yet, contiguous), integer keys.&lt;/p&gt;
 &lt;table&gt;
@@ -51,13 +107,13 @@ However, a bitset requires dense (or better yet, contiguous), integer keys.&lt;/
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Those are some pretty nice performance boosts, and if my set is dense enough we&#39;ll get good memory savings too.
-But, what if I&#39;m in a domain that doesn&#39;t have the necessary guarantees to use a bitset?
+&lt;p&gt;Those are some pretty nice performance boosts, and if my set is dense enough we’ll get good memory savings too.
+But, what if I’m in a domain that doesn’t have the necessary guarantees to use a bitset?
 Is there any hope for the folks processing non-integer data types, or sparse domains?&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;The good news:&lt;/em&gt; &lt;strong&gt;There is.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;The bad news:&lt;/em&gt; &lt;strong&gt;It&#39;s not free.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;The bad news:&lt;/em&gt; &lt;strong&gt;It’s not free.&lt;/strong&gt;&lt;/p&gt;
 &lt;h3&gt;Data Enumeration&lt;/h3&gt;
-&lt;p&gt;If we don&#39;t have inherent data properties guaranteed by our domain to rely on, we can instead &lt;strong&gt;engineer the desired property&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;If we don’t have inherent data properties guaranteed by our domain to rely on, we can instead &lt;strong&gt;engineer the desired property&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Take the following code, which iterates over a list of strings (&lt;code&gt;items&lt;/code&gt;) and prints unique items by tracking duplicates in a set (&lt;code&gt;seen&lt;/code&gt;).&lt;/p&gt;
 &lt;pre class=&quot;language-py&quot;&gt;&lt;code class=&quot;language-py&quot;&gt;items &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;token string&quot;&gt;&quot;foo&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;bar&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;foo&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;
 seen &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token builtin&quot;&gt;set&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt;
@@ -66,9 +122,9 @@ seen &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; &lt;span class=
         seen&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;insert&lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;item&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt;
         &lt;span class=&quot;token keyword&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;item&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;If we want to use a &lt;code&gt;bitset&lt;/code&gt; instead of a &lt;code&gt;set&lt;/code&gt;, we can do a bit of transformation (shown below).
-First, we&#39;ll assign unique identifiers to each item and maintain a bidirectional mapping (&lt;code&gt;enc&lt;/code&gt; and &lt;code&gt;dec&lt;/code&gt;) to convert between the ID and the actual data.
+First, we’ll assign unique identifiers to each item and maintain a bidirectional mapping (&lt;code&gt;enc&lt;/code&gt; and &lt;code&gt;dec&lt;/code&gt;) to convert between the ID and the actual data.
 Then, we convert the data stored in our input array to use IDs (&lt;code&gt;items&lt;/code&gt;).
-Now that we are iterating over IDs (which we&#39;ve assigned to be contiguous), we can convert &lt;code&gt;seen&lt;/code&gt; into a bitset.
+Now that we are iterating over IDs (which we’ve assigned to be contiguous), we can convert &lt;code&gt;seen&lt;/code&gt; into a bitset.
 Finally, we need to patch up any use that requires the original (the &lt;code&gt;print&lt;/code&gt; statement) by decoding the identifier.
 Et voilà!&lt;/p&gt;
 &lt;pre class=&quot;language-py&quot;&gt;&lt;code class=&quot;language-py&quot;&gt;enc &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;{&lt;/span&gt;&lt;span class=&quot;token string&quot;&gt;&quot;foo&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;token number&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;bar&quot;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;token number&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;}&lt;/span&gt;
@@ -80,23 +136,23 @@ seen &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; bitset&lt;span 
         seen&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;insert&lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;i&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt;
         item &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; dec&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;i&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;
         &lt;span class=&quot;token keyword&quot;&gt;print&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;item&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;We&#39;ve successfully converted our program to use a bitset, instead of a set.
+&lt;p&gt;We’ve successfully converted our program to use a bitset, instead of a set.
 Now, we can reap the performance and memory benefits!
 Additionally, we can perform comparisons between our items much faster by using their ID instead of the string.&lt;/p&gt;
-&lt;p&gt;However, we&#39;ve gotten ourselves into a bit of a pickle now by applying this manually.
+&lt;p&gt;However, we’ve gotten ourselves into a bit of a pickle now by applying this manually.
 I have to juggle my IDs and values everywhere in the program.
 Additionally, I need to make &lt;code&gt;enc&lt;/code&gt; and &lt;code&gt;dec&lt;/code&gt; available anywhere that I need to translate between IDs and values.
-Furthermore, I&#39;m left with a bit of a performance headache figuring out if I should use IDs or values in different parts of my program.
+Furthermore, I’m left with a bit of a performance headache figuring out if I should use IDs or values in different parts of my program.
 Yeesh, this sounds like the job for a compiler!&lt;/p&gt;
 &lt;h3&gt;Automatic Data Enumeration&lt;/h3&gt;
 &lt;p&gt;Instead of performing data enumeration manually, I propose that we do it automatically.
 Looking at the example above, the transformation itself is rather mechanical.
 We just need the proper substrate to implement it.
-LLVM is a bit too low-level, and there&#39;s no existing MLIR dialect for this stuff, but I&#39;ve heard of a cool new compiler IR on the block: &lt;a href=&quot;/memoir&quot;&gt;MEMOIR&lt;/a&gt;!&lt;/p&gt;
-&lt;p&gt;MEMOIR is nice here because it preserves high-level semantics about data collections, which we&#39;ll need to transform how we store our data.
+LLVM is a bit too low-level, and there’s no existing MLIR dialect for this stuff, but I’ve heard of a cool new compiler IR on the block: &lt;a href=&quot;/memoir&quot;&gt;MEMOIR&lt;/a&gt;!&lt;/p&gt;
+&lt;p&gt;MEMOIR is nice here because it preserves high-level semantics about data collections, which we’ll need to transform how we store our data.
 Additionally, its SSA form makes the analysis we need very easy.
 Sounds like the &lt;em&gt;perfect&lt;/em&gt; substrate to implement &lt;strong&gt;Automatic Data Enumeration (ADE)&lt;/strong&gt;.
-I won&#39;t get into all the nitty gritty about &lt;em&gt;how&lt;/em&gt; we mechanize the data enumeration transformation here, but I will give the high-level overview.&lt;/p&gt;
+I won’t get into all the nitty gritty about &lt;em&gt;how&lt;/em&gt; we mechanize the data enumeration transformation here, but I will give the high-level overview.&lt;/p&gt;
 &lt;p&gt;Fundamentally, ADE transforms the program to build an &lt;em&gt;on-the-fly&lt;/em&gt; enumeration (the bidirectional mapping from IDs to values).
 This means that whenever you encode a value for the first time, it will be assigned a unique identifier.
 ADE is responsible for determining where we should use IDs instead of values, and then inserting translations using the enumeration.
@@ -125,7 +181,7 @@ seen_twice &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; bitset&lt
         &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;There are more optimization, with full details available in Section 3 of the &lt;a href=&quot;/files/papers/ADE_CGO_2026.pdf&quot;&gt;paper&lt;/a&gt;.&lt;/p&gt;
 &lt;h3&gt;Evaluation&lt;/h3&gt;
-&lt;p&gt;So that&#39;s all great, but how about the performance?
+&lt;p&gt;So that’s all great, but how about the performance?
 In short, ADE provides significant performance improvements in the majority of our benchmarks.
 While ADE incurs an increase in memory usage for a few cases, we find that the majority of benchmarks experience no memory explosion, with some seeing significant memory savings!
 For a more detailed evaluation on both Intel and ARM machines, along with comparisons to Abseil swiss tables, see Section 5 of the &lt;a href=&quot;/files/papers/ADE_CGO_2026.pdf&quot;&gt;paper&lt;/a&gt;.&lt;/p&gt;
@@ -192,7 +248,7 @@ Otherwise, take the explanation with a grain of salt, I have not extensively tes
        &lt;span class=&quot;token parameter variable&quot;&gt;-mllvm&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;--my-flag &lt;span class=&quot;token punctuation&quot;&gt;&#92;&lt;/span&gt;
        &lt;span class=&quot;token punctuation&quot;&gt;..&lt;/span&gt;.&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;The above solution comes from an &lt;code&gt;lld&lt;/code&gt; test: https://github.com/llvm/llvm-project/blob/main/lld/test/ELF/lto/ltopasses-extension.ll&lt;/p&gt;
-&lt;p&gt;So now, let&#39;s do the same thing for &lt;code&gt;clang&lt;/code&gt; with LTO enabled:&lt;/p&gt;
+&lt;p&gt;So now, let’s do the same thing for &lt;code&gt;clang&lt;/code&gt; with LTO enabled:&lt;/p&gt;
 &lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;clang &lt;span class=&quot;token parameter variable&quot;&gt;-flto&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;full -fuse-ld&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;lld &lt;span class=&quot;token punctuation&quot;&gt;&#92;&lt;/span&gt;
       -Wl,--load-pass-plugin&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;MyPlugin.so &lt;span class=&quot;token punctuation&quot;&gt;&#92;&lt;/span&gt;
       -Wl,--lto-newpm-passes&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token string&quot;&gt;&#39;MyPass&#39;&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;&#92;&lt;/span&gt;
@@ -210,10 +266,10 @@ From my debugging, you only need this &lt;code&gt;-load&lt;/code&gt; to populate
 &lt;p&gt;Omitting the second &lt;code&gt;-mllvm=-load=MyPlugin.so&lt;/code&gt;:&lt;/p&gt;
 &lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;ld.lld: error: --mllvm: ld.lld: Unknown &lt;span class=&quot;token builtin class-name&quot;&gt;command&lt;/span&gt; line argument &lt;span class=&quot;token string&quot;&gt;&#39;--my-flag&#39;&lt;/span&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;.&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;h2&gt;Concluding Remarks&lt;/h2&gt;
-&lt;p&gt;LLVM&#39;s new pass manager is very {un,under}documented, I will try to share my own experiences with it here when I learn something new.
+&lt;p&gt;LLVM’s new pass manager is very {un,under}documented, I will try to share my own experiences with it here when I learn something new.
 If you similarly get something to work, it would be great if you could share it with the community!
 I have found a surprising lack of community notes (blog posts, mailing lists, etc.) about the new pass manager, which is a little concerning.
-There are a lot of &amp;quot;weird&amp;quot; LLVM use cases and a critical mass of documentation is one way we can get around individually debugging the same mechanism ad infinitum.&lt;/p&gt;
+There are a lot of “weird” LLVM use cases and a critical mass of documentation is one way we can get around individually debugging the same mechanism ad infinitum.&lt;/p&gt;
 </description>
         <link>https://mcmichen.cc/posts/llvm-lto-custom-pass/</link>
         <guid>https://mcmichen.cc/posts/llvm-lto-custom-pass/</guid>
@@ -223,7 +279,7 @@ There are a lot of &amp;quot;weird&amp;quot; LLVM use cases and a critical mass 
       <item>
         <title>Private Fork of Git Repo</title>
         <description>&lt;p&gt;I find myself creating a private fork of public repositories rather frequently.
-There are a variety of benefits to this over just create a public fork and working there, but that&#39;s not what this post is about.
+There are a variety of benefits to this over just create a public fork and working there, but that’s not what this post is about.
 I have found two solutions to this problem, which I will go over in this post.&lt;/p&gt;
 &lt;h2&gt;&lt;code&gt;git-private-fork&lt;/code&gt;&lt;/h2&gt;
 &lt;p&gt;The first solution works when making a private fork of any git repository:&lt;/p&gt;
@@ -258,16 +314,16 @@ Feel free to open any issues/PRs there.&lt;/p&gt;
 &lt;h2&gt;GitHub Import&lt;/h2&gt;
 &lt;p&gt;There is one known issue though, which comes up when forking rather large repositories (like &lt;code&gt;llvm/llvm-project&lt;/code&gt;).
 For large repositories, you may hit single-push limits (2GiB on GitHub).
-I have toyed around with making a general-purpose solution in &lt;code&gt;git-private-fork&lt;/code&gt;, but I couldn&#39;t ever get one that handled all the edge cases (rate-limits, size-limits, granularity).&lt;/p&gt;
+I have toyed around with making a general-purpose solution in &lt;code&gt;git-private-fork&lt;/code&gt;, but I couldn’t ever get one that handled all the edge cases (rate-limits, size-limits, granularity).&lt;/p&gt;
 &lt;p&gt;Instead of fixing that, I typically just fallback to importing the repository on GitHub.
-Disclaimer, that I don&#39;t know of a solution for other hosts like gitlab or codeberg because I don&#39;t use them.
-I&#39;d assume they have a similar feature though.&lt;/p&gt;
+Disclaimer, that I don’t know of a solution for other hosts like gitlab or codeberg because I don’t use them.
+I’d assume they have a similar feature though.&lt;/p&gt;
 &lt;p&gt;To create your private fork by importing, go to &lt;a href=&quot;https://github.com/new/import&quot;&gt;github.com/new/import&lt;/a&gt;.
-It&#39;s self explanatory.&lt;/p&gt;
+It’s self explanatory.&lt;/p&gt;
 &lt;p&gt;Disclaimer, this is a pretty slow process for large repositories.
-However, it&#39;s the perfect thing to run while you go grab lunch, or write a blog post.&lt;/p&gt;
+However, it’s the perfect thing to run while you go grab lunch, or write a blog post.&lt;/p&gt;
 &lt;h2&gt;Acknowledgments&lt;/h2&gt;
-&lt;p&gt;I&#39;d like to thank &lt;a href=&quot;https://gist.github.com/0xjac&quot;&gt;0xjac&lt;/a&gt; and &lt;a href=&quot;https://gist.github.com/ConfoundingVariables&quot;&gt;ConfoundingVariables&lt;/a&gt; on GitHub for providing the original solutions in a &lt;a href=&quot;https://gist.github.com/0xjac/85097472043b697ab57ba1b1c7530274&quot;&gt;Gist&lt;/a&gt; and the &lt;a href=&quot;https://gist.github.com/0xjac/85097472043b697ab57ba1b1c7530274?permalink_comment_id=4717207#gistcomment-4717207&quot;&gt;comments&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;I’d like to thank &lt;a href=&quot;https://gist.github.com/0xjac&quot;&gt;0xjac&lt;/a&gt; and &lt;a href=&quot;https://gist.github.com/ConfoundingVariables&quot;&gt;ConfoundingVariables&lt;/a&gt; on GitHub for providing the original solutions in a &lt;a href=&quot;https://gist.github.com/0xjac/85097472043b697ab57ba1b1c7530274&quot;&gt;Gist&lt;/a&gt; and the &lt;a href=&quot;https://gist.github.com/0xjac/85097472043b697ab57ba1b1c7530274?permalink_comment_id=4717207#gistcomment-4717207&quot;&gt;comments&lt;/a&gt;.&lt;/p&gt;
 </description>
         <link>https://mcmichen.cc/posts/github-private-fork/</link>
         <guid>https://mcmichen.cc/posts/github-private-fork/</guid>
@@ -277,26 +333,26 @@ However, it&#39;s the perfect thing to run while you go grab lunch, or write a b
       <item>
         <title>Deploying Eleventy site with GitHub Actions</title>
         <description>&lt;p&gt;I recently moved my website from hand-written HTML over to &lt;a href=&quot;https://www.11ty.dev/&quot;&gt;Eleventy&lt;/a&gt;.
-It&#39;s been really nice to work with, the transition process is smooth, and their template system is intuitive.
-I&#39;m now able to generate all of my web content from a single source of JSON files! &lt;span class=&quot;sidenote-wrapper&quot;&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;span class=&quot;sidenote&quot;&gt;&lt;sup&gt;1&lt;/sup&gt; You can find the source code &lt;a href=&quot;https://www.github.com/tommymcm/materials&quot;&gt;here&lt;/a&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+It’s been really nice to work with, the transition process is smooth, and their template system is intuitive.
+I’m now able to generate all of my web content from a single source of JSON files! &lt;span class=&quot;sidenote-wrapper&quot;&gt;&lt;sup&gt;1&lt;/sup&gt;&lt;span class=&quot;sidenote&quot;&gt;&lt;sup&gt;1&lt;/sup&gt; You can find the source code &lt;a href=&quot;https://www.github.com/tommymcm/materials&quot;&gt;here&lt;/a&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;p&gt;After finishing up my port, I was interested in automate the process of publishing changes, which is what this post is about.
 I originally did this work with two repos because I wanted to have the materials (unpublished papers, course materials, etc.) not be public.
 Since then, I moved over to a public repo to avoid hitting any GitHub Action limits&lt;span class=&quot;sidenote-wrapper&quot;&gt;&lt;sup&gt;2&lt;/sup&gt;&lt;span class=&quot;sidenote&quot;&gt;&lt;sup&gt;2&lt;/sup&gt; I am a penny pincher.&lt;/span&gt;&lt;/span&gt;
 and use a private fork to hold uinpublished items.&lt;/p&gt;
-&lt;p&gt;Here&#39;s the step-by-step process that I took:&lt;/p&gt;
+&lt;p&gt;Here’s the step-by-step process that I took:&lt;/p&gt;
 &lt;h3&gt;1. Create a Personal Access Token (PAT)&lt;/h3&gt;
 &lt;p&gt;First, you need to create a token that allows the private repo to push to your GitHub Pages repo:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Go to GitHub Settings → Developer settings → Personal access tokens → Tokens (classic)&lt;/li&gt;
-&lt;li&gt;Click &amp;quot;Generate new token (classic)&amp;quot;&lt;/li&gt;
-&lt;li&gt;Give it a name like &amp;quot;Eleventy Deploy&amp;quot;&lt;/li&gt;
+&lt;li&gt;Click “Generate new token (classic)”&lt;/li&gt;
+&lt;li&gt;Give it a name like “Eleventy Deploy”&lt;/li&gt;
 &lt;li&gt;Select the repo scope (this gives full control of private repositories)&lt;/li&gt;
-&lt;li&gt;Generate and copy the token (you won&#39;t see it again!)&lt;/li&gt;
+&lt;li&gt;Generate and copy the token (you won’t see it again!)&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3&gt;2. Add the Token to Your Private Repo&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;Go to your private repo&#39;s Settings → Secrets and variables → Actions&lt;/li&gt;
-&lt;li&gt;Click &amp;quot;New repository secret&amp;quot;&lt;/li&gt;
+&lt;li&gt;Go to your private repo’s Settings → Secrets and variables → Actions&lt;/li&gt;
+&lt;li&gt;Click “New repository secret”&lt;/li&gt;
 &lt;li&gt;Name it PAGES_DEPLOY_TOKEN&lt;/li&gt;
 &lt;li&gt;Paste your personal access token&lt;/li&gt;
 &lt;li&gt;Save it&lt;/li&gt;
@@ -344,7 +400,7 @@ and use a private fork to hold uinpublished items.&lt;/p&gt;
           &lt;span class=&quot;token key atrule&quot;&gt;cname&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;:&lt;/span&gt; yourdomain.com  &lt;span class=&quot;token comment&quot;&gt;# TODO: custom domain (optional)&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;h3&gt;4. Configure Your GitHub Pages Repo&lt;/h3&gt;
 &lt;p&gt;Make sure your GitHub Pages repository is set to publish from the branch you specified (usually &lt;code&gt;main&lt;/code&gt; or &lt;code&gt;gh-pages&lt;/code&gt;) in the repository settings.&lt;/p&gt;
-&lt;p&gt;That&#39;s it! Now when you push to your repo, it will automatically build your Eleventy site and deploy it to your GitHub Pages repo.&lt;/p&gt;
+&lt;p&gt;That’s it! Now when you push to your repo, it will automatically build your Eleventy site and deploy it to your GitHub Pages repo.&lt;/p&gt;
 </description>
         <link>https://mcmichen.cc/posts/eleventy-github-workflow/</link>
         <guid>https://mcmichen.cc/posts/eleventy-github-workflow/</guid>

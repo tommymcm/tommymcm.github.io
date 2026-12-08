@@ -130,7 +130,7 @@ Otherwise, take the explanation with a grain of salt, I have not extensively tes
        <span class="token parameter variable">-mllvm</span><span class="token operator">=</span>--my-flag <span class="token punctuation">\</span>
        <span class="token punctuation">..</span>.</code></pre>
 <p>The above solution comes from an <code>lld</code> test: https://github.com/llvm/llvm-project/blob/main/lld/test/ELF/lto/ltopasses-extension.ll</p>
-<p>So now, let's do the same thing for <code>clang</code> with LTO enabled:</p>
+<p>So now, let’s do the same thing for <code>clang</code> with LTO enabled:</p>
 <pre class="language-bash"><code class="language-bash">clang <span class="token parameter variable">-flto</span><span class="token operator">=</span>full -fuse-ld<span class="token operator">=</span>lld <span class="token punctuation">\</span>
       -Wl,--load-pass-plugin<span class="token operator">=</span>MyPlugin.so <span class="token punctuation">\</span>
       -Wl,--lto-newpm-passes<span class="token operator">=</span><span class="token string">'MyPass'</span> <span class="token punctuation">\</span>
@@ -148,10 +148,10 @@ From my debugging, you only need this <code>-load</code> to populate your flags 
 <p>Omitting the second <code>-mllvm=-load=MyPlugin.so</code>:</p>
 <pre class="language-bash"><code class="language-bash">ld.lld: error: --mllvm: ld.lld: Unknown <span class="token builtin class-name">command</span> line argument <span class="token string">'--my-flag'</span><span class="token builtin class-name">.</span></code></pre>
 <h2>Concluding Remarks</h2>
-<p>LLVM's new pass manager is very {un,under}documented, I will try to share my own experiences with it here when I learn something new.
+<p>LLVM’s new pass manager is very {un,under}documented, I will try to share my own experiences with it here when I learn something new.
 If you similarly get something to work, it would be great if you could share it with the community!
 I have found a surprising lack of community notes (blog posts, mailing lists, etc.) about the new pass manager, which is a little concerning.
-There are a lot of &quot;weird&quot; LLVM use cases and a critical mass of documentation is one way we can get around individually debugging the same mechanism ad infinitum.</p>
+There are a lot of “weird” LLVM use cases and a critical mass of documentation is one way we can get around individually debugging the same mechanism ad infinitum.</p>
 
 
   
